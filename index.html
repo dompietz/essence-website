@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essence — Casual Fine Dining for Brands That Care</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #F7F3EE;
+      --warm-white: #FDFAF7;
+      --charcoal: #1E1C1A;
+      --charcoal-mid: #3A3632;
+      --stone: #8C8278;
+      --stone-light: #C4BAB1;
+      --accent: #B5712A;
+      --accent-light: #D4A96A;
+      --accent-pale: #F0E4D0;
+      --border: #E4DDD6;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(181, 113, 42, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), width 0.3s, height 0.3s;
+    }
+
+    a:hover~.cursor,
+    button:hover~.cursor {
+      transform: translate(-50%, -50%) scale(2);
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(253, 250, 247, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 18px 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+
+    /* [LOGO] placeholder zone */
+    .logo-placeholder {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.25s;
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      color: var(--charcoal);
+    }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 10px 22px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 2;
+      background: var(--warm-white);
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 32px;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 84px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--charcoal);
+      margin-bottom: 36px;
+      animation: fadeUp 1s 0.4s both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--stone);
+      max-width: 380px;
+      margin-bottom: 52px;
+      animation: fadeUp 1s 0.6s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      animation: fadeUp 1s 0.8s both;
+    }
+
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      padding: 16px 36px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-ghost {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost::after {
+      content: '→';
+      transition: transform 0.25s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--charcoal);
+    }
+
+    .btn-ghost:hover::after {
+      transform: translateX(4px);
+    }
+
+    .hero-right {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      animation: fadeIn 1.2s 0.3s both;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      /* Hide anything that tries to spill out */
+      overflow: hidden;
+
+      background: linear-gradient(160deg, #D4C4B0 0%, #A8917A 50%, #7D6B58 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 400;
+    }
+
+    .photo-placeholder-text {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .photo-placeholder-text span {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+      opacity: 0.4;
+    }
+
+    .hero-credit {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 1s 1.2s both;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--stone-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      animation: scrollLine 2s 2s infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        left: -100%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    .scroll-text {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone-light);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--charcoal);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-item {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--stone-light);
+      padding: 0 40px;
+    }
+
+    .marquee-dot {
+      color: var(--accent);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── INTRO STATEMENT ── */
+    .intro-section {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      padding-top: 8px;
+    }
+
+    .intro-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--charcoal);
+    }
+
+    .intro-statement em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .intro-sub {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--stone);
+      margin-top: 28px;
+      max-width: 540px;
+    }
+
+    .intro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 56px;
+    }
+
+    .stat-box {
+      background: var(--warm-white);
+      padding: 28px 0;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ── SERVICES ── */
+    .services-section {
+      padding: 120px 60px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-top: 10px;
+    }
+
+    .section-link {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.25s;
+    }
+
+    .section-link:hover {
+      color: var(--accent);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--warm-white);
+      padding: 48px 40px;
+      transition: background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover {
+      background: var(--cream);
+    }
+
+    .service-card:hover::after {
+      width: 100%;
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 28px;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover .service-num {
+      color: var(--accent-pale);
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--stone);
+      margin-bottom: 28px;
+    }
+
+    .service-detail {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone-light);
+    }
+
+    /* ── PHOTO SPLIT ── */
+    .photo-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .split-photo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-photo .photo-placeholder {
+      background: linear-gradient(200deg, #C9B99E 0%, #9B8370 100%);
+    }
+
+    .split-content {
+      background: var(--charcoal);
+      padding: 80px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .split-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 3.5vw, 52px);
+      font-weight: 300;
+      color: var(--warm-white);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .split-title em {
+      font-style: italic;
+      color: var(--accent-light);
+    }
+
+    .split-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--stone-light);
+      margin-bottom: 44px;
+      max-width: 400px;
+    }
+
+    .split-cta {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      padding: 14px 32px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      align-self: flex-start;
+    }
+
+    .split-cta:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ── TESTIMONIAL / CLIENTS ── */
+    .clients-section {
+      padding: 100px 60px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonial-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--charcoal);
+    }
+
+    .quote-mark {
+      font-size: 80px;
+      line-height: 0.6;
+      color: var(--accent-pale);
+      font-family: 'Cormorant Garamond', serif;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-attr {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .attr-line {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .attr-text {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .attr-text strong {
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .clients-right {
+      padding-left: 40px;
+      border-left: 1px solid var(--border);
+    }
+
+    .clients-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .client-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .client-item:last-child {
+      border-bottom: none;
+    }
+
+    .client-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    .client-type {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone-light);
+    }
+
+    /* ── PROCESS ── */
+    .process-section {
+      padding: 120px 60px;
+      background: var(--cream);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .process-step {
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .step-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--stone);
+    }
+
+    .step-connector {
+      position: absolute;
+      top: 32px;
+      right: -24px;
+      color: var(--stone-light);
+      font-size: 18px;
+    }
+
+    /* ── PHOTO GALLERY STRIP ── */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      height: 480px;
+      gap: 2px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item .photo-placeholder {
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:nth-child(1) .photo-placeholder {
+      background: linear-gradient(140deg, #C8B49A 0%, #907060 100%);
+    }
+
+    .gallery-item:nth-child(2) .photo-placeholder {
+      background: linear-gradient(200deg, #B09080 0%, #785848 100%);
+    }
+
+    .gallery-item:nth-child(3) .photo-placeholder {
+      background: linear-gradient(160deg, #D0C0A8 0%, #A08870 100%);
+    }
+
+    .gallery-item:hover .photo-placeholder {
+      transform: scale(1.04);
+    }
+
+    /* ── CONTACT / ENQUIRY ── */
+    .contact-section {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-left .section-title {
+      margin-bottom: 20px;
+    }
+
+    .contact-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--stone);
+      margin-bottom: 40px;
+    }
+
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-item-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .contact-item-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--charcoal);
+    }
+
+    .enquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-weight: 500;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.25s;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      resize: none;
+      height: 90px;
+    }
+
+    .form-select {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .form-submit {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      border: none;
+      padding: 18px 40px;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover {
+      background: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      padding: 72px 60px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--warm-white);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--stone);
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .footer-links a:hover {
+      color: var(--warm-white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 1px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-social a {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .footer-social a:hover {
+      color: var(--accent-light);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 28px;
+      }
+
+      nav.scrolled {
+        padding: 16px 28px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 100px 28px 60px;
+      }
+
+      .hero-right {
+        height: 55vw;
+      }
+
+      .intro-section {
+        grid-template-columns: 1fr;
+        padding: 80px 28px;
+        gap: 32px;
+      }
+
+      .services-section {
+        padding: 80px 28px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-split {
+        grid-template-columns: 1fr;
+      }
+
+      .split-photo {
+        height: 280px;
+      }
+
+      .split-content {
+        padding: 60px 28px;
+      }
+
+      .testimonial-block {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .clients-right {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-top: 40px;
+      }
+
+      .process-section {
+        padding: 80px 28px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-strip {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .gallery-item {
+        height: 260px;
+      }
+
+      .contact-section {
+        grid-template-columns: 1fr;
+        padding: 80px 28px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .clients-section {
+        padding: 80px 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <div class="logo-placeholder">
+        <div class="logo-mark">E</div>
+        Essence
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Casual Fine Dining — Copenhagen &amp; Beyond</p>
+      <h1 class="hero-title">
+        Where craft<br>meets <em>occasion</em>
+      </h1>
+      <p class="hero-sub">
+        Essence creates elevated dining experiences for design-led companies and discerning private hosts. Food that
+        reflects the brand hosting it — not an afterthought.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Plan Your Event</a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span class="scroll-text">Scroll</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="photo-placeholder">
+        <img src="images/essence-pic1.jpg" alt="Essence Fine Dining Hero"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div class="hero-credit">Essence — Fine Dining Experiences</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Corporate Dining <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Private Events <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Brand Activations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Client Entertainment <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Product Launches <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Board Dinners <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Milestone Celebrations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Design-Led Hospitality <span class="marquee-dot">✦</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">Corporate Dining <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Private Events <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Brand Activations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Client Entertainment <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Product Launches <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Board Dinners <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Milestone Celebrations <span class="marquee-dot">✦</span></span>
+      <span class="marquee-item">Design-Led Hospitality <span class="marquee-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- INTRO STATEMENT -->
+  <section class="intro-section" id="about">
+    <div class="reveal">
+      <p class="intro-label">Our Philosophy</p>
+    </div>
+    <div>
+      <h2 class="intro-statement reveal">
+        The food at your event is a reflection of your <em>brand</em> — not an afterthought.
+      </h2>
+      <p class="intro-sub reveal reveal-delay-1">
+        Essence was built for clients who understand that presentation, craft, and atmosphere are inseparable. We bring
+        culinary precision, aesthetic intelligence, and seamless execution — so your guests leave impressed and you
+        leave stress-free.
+      </p>
+      <div class="intro-stats reveal reveal-delay-2">
+        <div class="stat-box">
+          <div class="stat-num">7<span>+</span></div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">200<span>+</span></div>
+          <div class="stat-label">Events Delivered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Bespoke Menus</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Our Services</h2>
+      </div>
+      <a href="#contact" class="section-link">Discuss Your Event →</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Corporate Dining &amp; Events</h3>
+        <p class="service-desc">Curated fine dining experiences for design firms, brand agencies, and professional
+          services companies. From intimate client dinners to full team celebrations — food that reflects the company
+          hosting it.</p>
+        <p class="service-detail">Client entertainment · Product launches · Board dinners</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Private Event Catering</h3>
+        <p class="service-desc">Bespoke dining experiences for milestone occasions at private residences or exclusive
+          venues. We handle every detail so you can be fully present with your guests.</p>
+        <p class="service-detail">Milestone birthdays · Anniversary dinners · Celebrations</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Brand Activations</h3>
+        <p class="service-desc">When food becomes part of the brand story. We collaborate with creative teams to build
+          menus, presentations, and table experiences that are a natural extension of the brand identity.</p>
+        <p class="service-detail">Showroom openings · Press events · Brand campaigns</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO SPLIT — ABOUT / APPROACH -->
+  <section class="photo-split">
+    <div class="split-photo">
+      <!-- Replace with your food/event photography -->
+      <div class="photo-placeholder">
+        <img src="images/essence-pic-2.jpg" alt="Essence Event Photography"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+    <div class="split-content">
+      <p class="split-eyebrow">Why Essence</p>
+      <h2 class="split-title">Catering that understands <em>design</em></h2>
+      <p class="split-body">
+        We work with clients like HAY Design in Denmark because we understand the world they operate in. Every detail —
+        from plate composition to table setting — is considered with the same care they bring to their own work. This
+        isn't coincidental. It's our standard.
+      </p>
+      <a href="#contact" class="split-cta">Start a Conversation</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL & CLIENTS -->
+  <section class="clients-section" id="work">
+    <div class="testimonial-block">
+      <div class="reveal">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-quote">
+          Essence understands that the experience around the table is as important as the food on it. Every event
+          they've delivered for us has felt completely effortless.
+        </p>
+        <div class="testimonial-attr">
+          <div class="attr-line"></div>
+          <p class="attr-text"><strong>HAY Design</strong> — Copenhagen, Denmark</p>
+        </div>
+      </div>
+
+      <div class="clients-right reveal reveal-delay-1">
+        <p class="clients-label">Trusted By</p>
+        <div class="client-item">
+          <span class="client-name">HAY Design</span>
+          <span class="client-type">Design House · Denmark</span>
+        </div>
+        <div class="client-item">
+          <span class="client-name">Corporate Clients</span>
+          <span class="client-type">Design &amp; Creative Sector</span>
+        </div>
+        <div class="client-item">
+          <span class="client-name">Private Hosts</span>
+          <span class="client-type">High-Net-Worth Individuals</span>
+        </div>
+        <div class="client-item">
+          <span class="client-name">Brand Events</span>
+          <span class="client-type">Product &amp; Press Activations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">How It Works</p>
+        <h2 class="section-title">From Brief to Table</h2>
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <h3 class="step-name">Initial Enquiry</h3>
+        <p class="step-desc">Tell us about your event — occasion, guest count, setting, and any creative direction. We
+          respond within 24 hours.</p>
+        <span class="step-connector">→</span>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h3 class="step-name">Bespoke Proposal</h3>
+        <p class="step-desc">We create a tailored menu and experience proposal — not a template. Every event is designed
+          from scratch.</p>
+        <span class="step-connector">→</span>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h3 class="step-name">Refinement</h3>
+        <p class="step-desc">We refine the menu together, align on dietary requirements, logistics, and the aesthetic of
+          the table experience.</p>
+        <span class="step-connector">→</span>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h3 class="step-name">Seamless Execution</h3>
+        <p class="step-desc">On the day, we handle everything. You arrive as a host, not a coordinator — and leave with
+          a room full of impressed guests.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <div class="gallery-strip">
+    <div class="gallery-item">
+      <div class="photo-placeholder">
+        <img src="images/essence-pic1.jpg" alt="Essence Culinary Detail"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="photo-placeholder">
+        <img src="images/essence-pic-2.jpg" alt="Essence Event Detail"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="photo-placeholder">
+        <img src="images/essence-pic1.jpg" alt="Essence Fine Dining"
+          style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-left">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-title reveal">Let's plan your<br><em
+          style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--accent)">next occasion</em></h2>
+      <p class="contact-body reveal">
+        Whether you're planning a corporate event for 20 or a private dinner for 8, we'd love to hear about it. Every
+        enquiry is handled personally.
+      </p>
+      <div class="contact-detail reveal">
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">hello@essencedining.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Based In</span>
+          <span class="contact-item-value">Copenhagen, Denmark</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Response Time</span>
+          <span class="contact-item-value">Within 24 hours</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="enquiry-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company (if applicable)</label>
+          <input type="text" class="form-input" placeholder="Your company">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="hello@yourcompany.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Event Type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select one</option>
+            <option>Corporate Dining</option>
+            <option>Private Event</option>
+            <option>Brand Activation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Guest Count</label>
+          <input type="text" class="form-input" placeholder="Approx. number">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell Us About Your Event</label>
+        <textarea class="form-textarea" placeholder="Occasion, date in mind, any creative direction..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Enquiry →</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Essence</div>
+        <p class="footer-tagline">Casual fine dining experiences for brands that care about the details — and hosts who
+          deserve to enjoy their own event.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-links">
+          <li><a href="#services">Corporate Events</a></li>
+          <li><a href="#services">Private Dining</a></li>
+          <li><a href="#services">Brand Activations</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="#about">About Essence</a></li>
+          <li><a href="#work">Our Clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Find Us</p>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">hello@essencedining.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Essence. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .service-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '16px';
+        cursor.style.height = '16px';
+        ring.style.width = '56px';
+        ring.style.height = '56px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px';
+        cursor.style.height = '10px';
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+      });
+    });
+
+    // Nav scroll behaviour
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Thank you — we\'ll be in touch within 24 hours.';
+      btn.style.background = '#2D6A4F';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+
+</html>
